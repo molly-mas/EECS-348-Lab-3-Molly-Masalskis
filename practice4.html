@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="practice4.css">
+        <title> PHP Multiplication Table </title>
+    </head>
+    <body>
+        <h1> Multiplication Table </h1>
+        <form method="post">
+        <input type="number" name="num" placeholder="Enter a number" required>
+        <button type="submit">Display Table</button>
+    </form>
+    <!-- Help from the internet -->
+    <?php 
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $n = intval($_POST["num"]);
+
+        echo "<h2>Table for $n</h2>";
+        echo "<table border='1' cellpadding='5'>";
+
+        
+        echo "<tr><th>*</th>";
+        for ($col = 1; $col <= $n; $col++) {
+            echo "<th>$col</th>";
+        }
+        echo "</tr>";
+
+        // Each row
+        for ($row = 1; $row <= $n; $row++) {
+            echo "<tr>";
+            echo "<th>$row</th>"; // row header
+            for ($col = 1; $col <= $n; $col++) {
+                echo "<td>" . ($row * $col) . "</td>";
+            }
+            echo "</tr>";
+        }
+
+        echo "</table>";
+    }
+    ?> 
+    </body>
+</html>

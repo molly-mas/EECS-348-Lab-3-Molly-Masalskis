@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="practice2.css">
+    <title>Color Adjuster!</title>
+</head>
+<body>
+    <h1> Color Adjuster! </h1>
+    <p id="Cats">
+        Hi, today I want to talk about why cats are better than dogs. Reason 1,
+        they dont bark. Dogs are so loud and sometimes it's overwhelming.
+        Cats on the otherhand only meow, which is way quieter and honestly really cute.
+        Reason 2, cats are way softer. I don't know about you but every time I pet a dog 
+        my hands are left feeling gross and greasy. Now when I pet a cat its always smooth and soft
+        with no grease left on my hands. Lastly, reason number 3. Cats are super intellegent.
+        Unlike dogs who struggle with object permanence, cats are able to remember the location of objects 
+        even when they havent seen the object in a bit. They also are smart hunters able to catch pests like mice and 
+        birds. In the end it is because of these reasons and more I can confidently say cats are better than dogs.
+    </p>
+    <p class="p2">
+        Hit apply to change the colors! <br>
+        <input type="number" id="R" name="R" placeholder="Enter the R in rgb:"><br>
+        <input type="number" id="G" name="G" placeholder="Enter the G in rgb:"><br>
+        <input type="number" id="B" name="B" placeholder="Enter the B in rgb:"><br>
+        <input type="number" id="border_size" name="border_size" placeholder="Width for the border:"><br>
+        <button onclick="applyStyles()">Apply</button>
+    </p>
+    <script>
+        function applyStyles() {
+            let R = Number(document.getElementById("R").value) || 0;
+            let G = Number(document.getElementById("G").value) || 0;
+            let B = Number(document.getElementById("B").value) || 0;
+            let border_size = Number(document.getElementById("border_size").value) || 1;
+            let color = `rgb(${R}, ${G}, ${B})`;
+            let paragraph = document.getElementById("Cats");
+            paragraph.style.color = color;
+            paragraph.style.border = `${border_size}px solid ${color}`;
+        }
+    </script>
+</body>
+</html>
